@@ -1,0 +1,203 @@
+:root {
+  --primary-green: #00ff88;
+  --primary-blue: #0ea5e9;
+  --bg-dark: #0f172a;
+  --card-dark: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 550px;
+  padding: 20px;
+}
+
+.pro-card {
+  background: var(--card-dark);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  padding: 40px 30px;
+  text-align: center;
+  border-top: 5px solid var(--primary-green);
+  border-bottom: 5px solid var(--primary-blue);
+}
+
+.brand-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 8px 0;
+}
+
+.brand-title span {
+  color: var(--primary-green);
+}
+
+.brand-slogan {
+  font-size: 14px;
+  color: var(--primary-blue);
+  font-style: italic;
+  margin: 0 0 30px 0;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.pro-input, .pro-select {
+  width: 100%;
+  padding: 14px 14px 14px 45px;
+  background-color: #0f172a;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--text-main);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.pro-select option {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+}
+
+.pro-input:focus, .pro-select:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.pro-input::placeholder {
+  color: var(--text-muted);
+}
+
+.pro-button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-green), #059669);
+  color: #000;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  margin-top: 10px;
+}
+
+.pro-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0, 255, 136, 0.3);
+}
+
+.pro-button.print-btn {
+  background: linear-gradient(135deg, var(--primary-blue), #0284c7);
+  color: white;
+}
+
+.pro-button.print-btn:hover {
+  box-shadow: 0 8px 15px rgba(14, 165, 233, 0.3);
+}
+
+.pro-button.secondary-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.pro-button.secondary-btn:hover {
+  color: var(--text-main);
+  border-color: var(--text-main);
+  box-shadow: none;
+}
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.ticket-container {
+  background: var(--bg-dark);
+  border: 1px dashed var(--primary-green);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: left;
+}
+
+.ticket-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.ticket-label {
+  color: var(--text-muted);
+}
+
+.ticket-value {
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: monospace;
+}
+
+.time-value {
+  color: var(--primary-green);
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@media print {
+  body { background: white; color: black; }
+  .pro-card { box-shadow: none; border: none; padding: 0; background: white; }
+  .pro-button, .brand-header { display: none; }
+  .ticket-container { border-color: black; break-inside: avoid; margin-bottom: 20px; color: black; background: white; }
+  .ticket-value, .time-value, .ticket-header { color: black; }
+  .tickets-grid { display: flex; flex-wrap: wrap; gap: 20px; overflow: visible; max-height: none; }
+}
